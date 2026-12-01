@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Quiz FQA 10.º Ano — Átomos, Energia, Tabela Periódica e Atividades Laboratoriais</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e4eff3;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --error-container: #fceceb;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e6f2ec;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --button-border: 1px solid var(--outline-button);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale — Focused Tool */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Header */
+    .dossier-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--button-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border: 1px solid var(--error);
+    }
+    .btn-compact {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 0.75vw, 1.75rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .kpi-progress-track {
+      height: 5px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .kpi-progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Filter Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+    }
+    .filter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .filter-count {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    /* Main Asymmetric Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Question Navigator Strip */
+    .nav-strip-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .nav-strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-strip-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .q-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+    }
+    .q-pill {
+      min-width: 38px;
+      min-height: 36px;
+      padding: 0 0.4rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .q-pill:hover {
+      background: var(--surface-container);
+    }
+    .q-pill.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .q-pill.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .q-pill.is-current {
+      box-shadow: 0 0 0 2px var(--primary);
+      font-weight: 700;
+    }
+
+    /* Question Card */
+    .question-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .question-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .unit-tag {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded-full);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .type-tag {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded-full);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .question-stem {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 68ch;
+    }
+    .question-diagram {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .options-list.is-tf {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 0.75rem var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      min-width: 28px;
+      height: 28px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .option-text {
+      flex: 1;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn.is-dimmed {
+      opacity: 0.65;
+    }
+
+    /* Immediate Feedback Panel */
+    .feedback-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel.is-positive {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .feedback-panel.is-negative {
+      background: var(--error-container);
+      border-color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .feedback-verdict {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .feedback-panel.is-positive .feedback-verdict {
+      color: var(--positive);
+    }
+    .feedback-panel.is-negative .feedback-verdict {
+      color: var(--error);
+    }
+    .feedback-ref {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .feedback-explanation {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .feedback-formula {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Question Footer Controls */
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .footer-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .keyboard-hint {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sidebar Aside Boxes */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .aside-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .unit-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .unit-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .unit-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .unit-row-name {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .unit-row-stat {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .unit-bar-track {
+      height: 6px;
+      background: var(--surface-container-low);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .unit-bar-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Formula Sheet Accordion */
+    .formula-details {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .formula-summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+    }
+    .formula-summary::-webkit-details-marker { display: none; }
+    .formula-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+      padding: 0;
+      list-style: none;
+    }
+    .formula-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .formula-name {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .formula-math {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* Summary View */
+    .summary-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .summary-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .summary-score-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .summary-big-score {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      line-height: 1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .summary-grade-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--badge-radius);
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+    }
+    .summary-table th {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-bottom: var(--section-rule);
+      color: var(--on-surface-variant);
+    }
+    .summary-table td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+    }
+    .summary-table td.num, .summary-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .review-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-left: 4px solid var(--outline-variant);
+    }
+    .review-item.is-correct {
+      border-left-color: var(--positive);
+    }
+    .review-item.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .is-hidden { display: none !important; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .workspace-grid,
+      .summary-hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+      .options-list.is-tf {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .keyboard-hint {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Dossier Header -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Física e Química A · 10.º Ano</span>
+          <span class="dossier-meta">Domínio 1 · Unidades 1.1–1.3 · AL 1.1–1.3</span>
+        </div>
+        <div class="dossier-bar-left">
+          <button type="button" id="toggle-summary-btn" class="btn btn-secondary btn-compact" onclick="toggleViewMode()">
+            Balanço Final
+          </button>
+          <button type="button" id="reset-quiz-btn" class="btn btn-secondary btn-compact" onclick="handleResetQuiz(this)">
+            Reiniciar Quiz
+          </button>
+        </div>
+      </div>
+      <h1 class="title">Consolidação Autónoma: Átomos, Energia e Tabela Periódica</h1>
+      <p class="standfirst">
+        24 questões de escolha múltipla e verdadeiro/falso sobre massa e tamanho dos átomos, espetros e modelo quântico, periodicidade química e atividades laboratoriais, com correção imediata e explicação científica.
+      </p>
+    </header>
+
+    <!-- KPI Status Strip -->
+    <section class="kpi-grid" aria-label="Progresso e pontuação">
+      <div class="figure-card kpi-card">
+        <span class="kpi-label">Progresso Global</span>
+        <span class="kpi-value" id="kpi-progress">0 / 24</span>
+        <div class="kpi-progress-track" aria-hidden="true">
+          <div class="kpi-progress-fill" id="kpi-progress-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="figure-card kpi-card">
+        <span class="kpi-label">Taxa de Acerto</span>
+        <span class="kpi-value" id="kpi-accuracy">—</span>
+        <span class="kpi-sub" id="kpi-counts">0 certas · 0 erradas</span>
+      </div>
+      <div class="figure-card kpi-card">
+        <span class="kpi-label">Série Consecutiva</span>
+        <span class="kpi-value" id="kpi-streak">0</span>
+        <span class="kpi-sub" id="kpi-best-streak">Melhor série: 0</span>
+      </div>
+      <div class="figure-card kpi-card">
+        <span class="kpi-label">Estado Atual</span>
+        <span class="kpi-value" id="kpi-status">Em curso</span>
+        <span class="kpi-sub" id="kpi-remaining">Faltam 24 questões</span>
+      </div>
+    </section>
+
+    <!-- Unit Filters -->
+    <nav class="controls-bar" aria-label="Filtrar questões por unidade">
+      <div class="filter-group" id="filter-group">
+        <button type="button" class="filter-btn is-active" data-filter="all" onclick="setFilter('all')">
+          Todas <span class="filter-count" id="count-all">(24)</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="1.1" onclick="setFilter('1.1')">
+          1.1 Massa e Tamanho <span class="filter-count" id="count-1.1">(6)</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="1.2" onclick="setFilter('1.2')">
+          1.2 Energia dos Eletrões <span class="filter-count" id="count-1.2">(6)</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="1.3" onclick="setFilter('1.3')">
+          1.3 Tabela Periódica <span class="filter-count" id="count-1.3">(6)</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="AL" onclick="setFilter('AL')">
+          AL 1.1–1.3 Laboratório <span class="filter-count" id="count-AL">(6)</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Quiz Workspace -->
+    <main id="quiz-workspace" class="workspace-grid">
+      <div>
+        <!-- Question Navigator -->
+        <div class="nav-strip-wrap">
+          <div class="nav-strip-header">
+            <span class="nav-strip-title" id="nav-strip-label">Navegação rápida — Todas as unidades</span>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="jumpToNextUnanswered()">
+              Próxima por responder
+            </button>
+          </div>
+          <div class="q-pills" id="question-pills" role="navigation" aria-label="Índice de questões"></div>
+        </div>
+
+        <!-- Active Question Card -->
+        <article class="figure-card question-card" id="question-card">
+          <div class="question-meta-row">
+            <div class="question-meta-left">
+              <span class="index-num" id="q-index-label">QUESTÃO 01 / 24</span>
+              <span class="unit-tag" id="q-unit-tag">1.1 · MASSA E TAMANHO</span>
+              <span class="type-tag" id="q-type-tag">ESCOLHA MÚLTIPLA</span>
+            </div>
+            <span class="dossier-meta" id="q-subtopic-label">1.1.1 · Escalas</span>
+          </div>
+
+          <p class="question-stem" id="q-stem"></p>
+
+          <div id="q-diagram-container" class="question-diagram is-hidden"></div>
+
+          <div id="q-options" class="options-list" role="group" aria-labelledby="q-stem"></div>
+
+          <div id="q-feedback" class="feedback-panel is-hidden" aria-live="polite"></div>
+
+          <div class="question-footer">
+            <div class="footer-nav-group">
+              <button type="button" id="btn-prev" class="btn btn-secondary" onclick="navigateQuestion(-1)">
+                ← Anterior
+              </button>
+              <button type="button" id="btn-next" class="btn btn-primary" onclick="navigateQuestion(1)">
+                Próxima →
+              </button>
+            </div>
+            <span class="keyboard-hint">Atalhos: ← / → para navegar · 1–4 ou V/F para responder</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Sidebar Support Column -->
+      <aside class="sidebar-stack" aria-label="Desempenho por unidade e formulário">
+        <section class="aside-box">
+          <h2 class="aside-heading">Desempenho por Unidade</h2>
+          <div class="unit-breakdown-list" id="sidebar-breakdown"></div>
+        </section>
+
+        <section class="aside-box">
+          <h2 class="aside-heading">Constantes e Fórmulas de Apoio</h2>
+          <details class="formula-details" open>
+            <summary class="formula-summary">
+              <span>Unidade 1.1 e Laboratório (AL 1.1 / 1.3)</span>
+              <span class="dossier-meta">Abrir/Fechar</span>
+            </summary>
+            <ul class="formula-list">
+              <li class="formula-item">
+                <span class="formula-name">Constante de Avogadro e n.º de entidades</span>
+                <span class="formula-math">N = n × NA &nbsp;(NA = 6,022 × 10²³ mol⁻¹)</span>
+              </li>
+              <li class="formula-item">
+                <span class="formula-name">Massa molar e fração mássica</span>
+                <span class="formula-math">M = m / n &nbsp;|&nbsp; w = mᵢ / m_total</span>
+              </li>
+              <li class="formula-item">
+                <span class="formula-name">Massa atómica relativa média</span>
+                <span class="formula-math">Ar = (%₁·Ar₁ + %₂·Ar₂ + …) / 100</span>
+              </li>
+              <li class="formula-item">
+                <span class="formula-name">Ordem de grandeza (N × 10ⁿ, √10 ≈ 3,16)</span>
+                <span class="formula-math">N &lt; 3,16 ⇒ 10ⁿ &nbsp;|&nbsp; N ≥ 3,16 ⇒ 10ⁿ⁺¹</span>
+              </li>
+              <li class="formula-item">
+                <span class="formula-name">Picnometria de sólidos (AL 1.3)</span>
+                <span class="formula-math">d = m_A / (m_A + m_B − m_C)</span>
+              </li>
+            </ul>
+          </details>
+
+          <details class="formula-details">
+            <summary class="formula-summary">
+              <span>Unidade 1.2 (Radiação, Hidrogénio e PES)</span>
+              <span class="dossier-meta">Abrir/Fechar</span>
+            </summary>
+            <ul class="formula-list">
+              <li class="formula-item">
+                <span class="formula-name">Energia de um fotão (h = 6,626 × 10⁻³⁴ J·s)</span>
+                <span class="formula-math">E = h × f &nbsp;(c ≈ 3,00 × 10⁸ m s⁻¹)</span>
+              </li>
+              <li class="formula-item">
+                <span class="formula-name">Níveis de energia do hidrogénio</span>
+                <span class="formula-math">E_n = −(2,18 × 10⁻¹⁸) / n² &nbsp;(J)</span>
+              </li>
+              <li class="formula-item">
+                <span class="formula-name">Transições e séries espetrais do H</span>
+                <span class="formula-math">Lyman (n=1, UV) · Balmer (n=2, Vis) · Paschen (n=3, IV)</span>
+              </li>
+              <li class="formula-item">
+                <span class="formula-name">Espetroscopia fotoeletrónica (PES)</span>
+                <span class="formula-math">E_radiação = E_remoção + E_c &nbsp;(E_rem = −E_eletrão)</span>
+              </li>
+            </ul>
+          </details>
+
+          <details class="formula-details">
+            <summary class="formula-summary">
+              <span>Unidade 1.3 (Tabela Periódica)</span>
+              <span class="dossier-meta">Abrir/Fechar</span>
+            </summary>
+            <ul class="formula-list">
+              <li class="formula-item">
+                <span class="formula-name">Localização (blocos s e p)</span>
+                <span class="formula-math">Período = n_máx · Grupo(p) = 10 + e⁻ valência</span>
+              </li>
+              <li class="formula-item">
+                <span class="formula-name">Espécies isoeletrónicas (mesmo n.º e⁻)</span>
+                <span class="formula-math">Maior Z ⇒ menor raio (r_catião &lt; r_neutro &lt; r_anião)</span>
+              </li>
+            </ul>
+          </details>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Final Score & Review Summary View -->
+    <section id="summary-workspace" class="summary-shell is-hidden" aria-label="Balanço final e revisão">
+      <div class="summary-hero">
+        <div class="figure-card summary-score-box">
+          <div class="question-meta-left">
+            <span class="index-num">RELATÓRIO DE AUTOAVALIAÇÃO</span>
+            <span class="summary-grade-badge" id="summary-badge">EM PROGRESSO</span>
+          </div>
+          <div>
+            <div class="summary-big-score" id="summary-score-pct">0%</div>
+            <p class="standfirst" id="summary-verdict-text">Responde às questões para obteres o diagnóstico completo por domínio.</p>
+          </div>
+          <div class="footer-nav-group">
+            <button type="button" class="btn btn-primary" onclick="toggleViewMode()">
+              ← Voltar ao Quiz
+            </button>
+            <button type="button" id="summary-reset-btn" class="btn btn-secondary" onclick="handleResetQuiz(this)">
+              Reiniciar Tudo
+            </button>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <h2 class="aside-heading" style="margin-bottom: var(--space-sm);">Resultados por Unidade e Tipologia</h2>
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Domínio / Tipologia</th>
+                <th class="num">Certas</th>
+                <th class="num">Total</th>
+                <th class="num">Acerto</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <h2 class="aside-heading">Recomendações de Estudo Autónomo</h2>
+        <p id="summary-recommendations" style="margin: 0;"></p>
+      </div>
+
+      <div class="controls-bar">
+        <h2 class="aside-heading" style="margin: 0;">Revisão das Questões</h2>
+        <div class="filter-group">
+          <button type="button" class="filter-btn is-active" data-rev="all" onclick="setReviewFilter('all')">
+            Todas (24)
+          </button>
+          <button type="button" class="filter-btn" data-rev="wrong" onclick="setReviewFilter('wrong')">
+            Apenas Incorretas
+          </button>
+          <button type="button" class="filter-btn" data-rev="unanswered" onclick="setReviewFilter('unanswered')">
+            Por Responder
+          </button>
+        </div>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Física e Química A — 10.º Ano · Estudo Autónomo</span>
+      <span>Fontes curriculares: Aprendizagens Essenciais de FQ-A (10.º ano); Resumos 10Q1.1–10Q1.3; Guiões de Trabalho Autónomo EstudoEmCasa; Atividades Laboratoriais AL 1.1, AL 1.2 e AL 1.3.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        unit: `1.1`,
+        unitLabel: `1.1 · Massa e Tamanho`,
+        subtopic: `1.1.1 · Ordens de grandeza e escalas`,
+        type: `mc`,
+        stem: `A espessura de uma membrana celular é 7,5 nm. Expressando esta dimensão em metros (unidade SI), qual é o valor em notação científica e a respetiva ordem de grandeza (considerando √10 ≈ 3,16)?`,
+        diagram: null,
+        options: [
+          `7,5 × 10⁻⁹ m, com ordem de grandeza 10⁻⁸ m`,
+          `7,5 × 10⁻⁹ m, com ordem de grandeza 10⁻⁹ m`,
+          `7,5 × 10⁻¹² m, com ordem de grandeza 10⁻¹¹ m`,
+          `7,5 × 10⁻⁶ m, com ordem de grandeza 10⁻⁵ m`
+        ],
+        correctIndex: 0,
+        formula: `1 nm = 10⁻⁹ m  |  Se N ≥ 3,16, a ordem de grandeza de N × 10ⁿ é 10ⁿ⁺¹`,
+        explanation: `O prefixo nano (n) corresponde ao submúltiplo 10⁻⁹, logo 7,5 nm = 7,5 × 10⁻⁹ m. Para determinar a ordem de grandeza de um valor escrito em notação científica (N × 10ⁿ, com 1 ≤ N < 10), compara-se N com 3,16 (≈ √10): como 7,5 ≥ 3,16, a potência de base 10 mais próxima é 10⁻⁹⁺¹ = 10⁻⁸ m.`
+      },
+      {
+        id: 2,
+        unit: `1.1`,
+        unitLabel: `1.1 · Massa e Tamanho`,
+        subtopic: `1.1.1 · Estrutura espacial e microscopia`,
+        type: `tf`,
+        stem: `Embora o diâmetro de um átomo seja cerca de 10⁴ a 10⁵ vezes superior ao diâmetro do seu núcleo, cerca de 99,9% da massa do átomo encontra-se concentrada no núcleo, sendo a escala atómica acessível através de técnicas como a microscopia de efeito de túnel (STM) ou a microscopia de força atómica (AFM).`,
+        diagram: `atom_scale`,
+        options: [`Verdadeiro`, `Falso`],
+        correctIndex: 0,
+        formula: `d_átomo ≈ 10⁴ a 10⁵ × d_núcleo  |  m_núcleo ≈ 99,9% m_átomo`,
+        explanation: `A afirmação é verdadeira. O raio atómico é da ordem de 10⁻¹⁰ m (100 pm), enquanto o raio nuclear é da ordem de 10⁻¹⁵ a 10⁻¹⁴ m (1 a 10 fm), pelo que o átomo é maioritariamente espaço vazio. Contudo, como os protões e os neutrões têm massa cerca de 1836 vezes superior à dos eletrões, quase toda a massa (≈ 99,9%) está no núcleo. Técnicas como STM e AFM permitem obter imagens à escala atómica.`
+      },
+      {
+        id: 3,
+        unit: `1.1`,
+        unitLabel: `1.1 · Massa e Tamanho`,
+        subtopic: `1.1.2 · Número atómico e número de massa`,
+        type: `mc`,
+        stem: `Um átomo eletricamente neutro de cloro representa-se simbolicamente por ³⁵₁₇Cl. Quantos protões, neutrões e eletrões constituem este átomo, respetivamente?`,
+        diagram: null,
+        options: [
+          `17 protões, 18 neutrões e 17 eletrões`,
+          `17 protões, 35 neutrões e 17 eletrões`,
+          `18 protões, 17 neutrões e 18 eletrões`,
+          `35 protões, 17 neutrões e 18 eletrões`
+        ],
+        correctIndex: 0,
+        formula: `A = Z + N  ⇒  N = A − Z = 35 − 17 = 18`,
+        explanation: `Na representação simbólica ᴬ_Z X, o número atómico Z = 17 indica o número de protões no núcleo. Como o átomo é eletricamente neutro, o número de eletrões é igual ao de protões (17 eletrões). O número de massa A = 35 corresponde à soma de protões e neutrões (A = Z + N), pelo que o número de neutrões é N = 35 − 17 = 18.`
+      },
+      {
+        id: 4,
+        unit: `1.1`,
+        unitLabel: `1.1 · Massa e Tamanho`,
+        subtopic: `1.1.2 · Isótopos`,
+        type: `tf`,
+        stem: `Os isótopos de um mesmo elemento químico apresentam diferente número de massa (A), mas igual número atómico (Z), pelo que exibem as mesmas propriedades químicas e propriedades físicas ligeiramente diferentes.`,
+        diagram: null,
+        options: [`Verdadeiro`, `Falso`],
+        correctIndex: 0,
+        formula: `Mesmo Z (mesmo n.º de p⁺ e e⁻)  |  Diferente N ⇒ Diferente A`,
+        explanation: `A afirmação é verdadeira. Os isótopos pertencem ao mesmo elemento químico (têm igual Z e, no estado neutro, igual número e distribuição de eletrões, o que determina propriedades químicas idênticas), mas diferem no número de neutrões (N) e, consequentemente, no número de massa (A) e na massa atómica, causando ligeiras diferenças em propriedades físicas como a densidade ou os pontos de fusão e ebulição.`
+      },
+      {
+        id: 5,
+        unit: `1.1`,
+        unitLabel: `1.1 · Massa e Tamanho`,
+        subtopic: `1.1.2 · Massa atómica relativa média`,
+        type: `mc`,
+        stem: `Um elemento químico possui na Natureza dois isótopos estáveis: um de massa atómica relativa 62,93 e abundância relativa 69,2%, e outro de massa atómica relativa 64,93 e abundância relativa 30,8%. Qual é a massa atómica relativa média (Ar) deste elemento?`,
+        diagram: null,
+        options: [
+          `63,55`,
+          `63,93`,
+          `64,00`,
+          `64,31`
+        ],
+        correctIndex: 0,
+        formula: `Ar = (69,2 × 62,93 + 30,8 × 64,93) / 100 = 63,55`,
+        explanation: `A massa atómica relativa média é a média ponderada das massas atómicas relativas dos isótopos naturais pelas respetivas abundâncias: Ar = (69,2 × 62,93 + 30,8 × 64,93) / 100 = (4354,756 + 1999,844) / 100 = 63,55 (correspondente ao cobre). O valor 63,93 resultaria de uma média simples incorreta sem ponderação.`
+      },
+      {
+        id: 6,
+        unit: `1.1`,
+        unitLabel: `1.1 · Massa e Tamanho`,
+        subtopic: `1.1.3 · Quantidade de matéria e Avogadro`,
+        type: `mc`,
+        stem: `Quantos átomos de hidrogénio existem numa amostra de 5,0 mol de moléculas de metano (CH₄)? (Considere NA = 6,022 × 10²³ mol⁻¹)`,
+        diagram: null,
+        options: [
+          `1,2 × 10²⁵ átomos`,
+          `3,0 × 10²⁴ átomos`,
+          `6,0 × 10²³ átomos`,
+          `2,4 × 10²⁴ átomos`
+        ],
+        correctIndex: 0,
+        formula: `N(CH₄) = n × NA  |  N(H) = 4 × n × NA = 4 × 5,0 × 6,022 × 10²³ ≈ 1,2 × 10²⁵`,
+        explanation: `O número de moléculas de metano é N(CH₄) = n × NA = 5,0 × 6,022 × 10²³ = 3,011 × 10²⁴ moléculas. Como cada molécula de CH₄ contém 4 átomos de hidrogénio, o número total de átomos de hidrogénio é N(H) = 4 × 3,011 × 10²⁴ = 1,204 × 10²⁵ ≈ 1,2 × 10²⁵ átomos (com 2 algarismos significativos).`
+      },
+      {
+        id: 7,
+        unit: `1.2`,
+        unitLabel: `1.2 · Energia dos Eletrões`,
+        subtopic: `1.2.1 · Espetro eletromagnético`,
+        type: `mc`,
+        stem: `Considerando as zonas do espetro eletromagnético, qual das opções ordena corretamente as radiações por ordem crescente de energia dos respetivos fotões?`,
+        diagram: null,
+        options: [
+          `Micro-ondas < Infravermelho < Luz visível < Ultravioleta < Raios X`,
+          `Raios gama < Raios X < Ultravioleta < Luz visível < Ondas de rádio`,
+          `Infravermelho < Micro-ondas < Luz visível < Raios X < Ultravioleta`,
+          `Luz visível < Infravermelho < Ultravioleta < Micro-ondas < Raios gama`
+        ],
+        correctIndex: 0,
+        formula: `E = h × f  |  Rádio → Micro-ondas → IV → Visível → UV → Raios X → Raios γ`,
+        explanation: `A energia de cada fotão é diretamente proporcional à frequência da radiação (E = h × f) e inversamente proporcional ao comprimento de onda (λ). Por ordem crescente de frequência e energia (e decrescente de λ), o espetro organiza-se em: Ondas de rádio → Micro-ondas → Infravermelho → Luz visível (≈ 400–700 nm) → Ultravioleta → Raios X → Raios gama.`
+      },
+      {
+        id: 8,
+        unit: `1.2`,
+        unitLabel: `1.2 · Energia dos Eletrões`,
+        subtopic: `1.2.2 · Espetros de emissão e absorção`,
+        type: `tf`,
+        stem: `Para um mesmo elemento químico, as riscas negras observadas no seu espetro de absorção surgem exatamente nas mesmas frequências e comprimentos de onda que as riscas coloridas do seu espetro de emissão, funcionando como uma «impressão digital» desse elemento.`,
+        diagram: null,
+        options: [`Verdadeiro`, `Falso`],
+        correctIndex: 0,
+        formula: `Absorção (n_i → n_f, n_f > n_i)  ↔  Emissão (n_f → n_i, mesmo |ΔE|)`,
+        explanation: `A afirmação é verdadeira. Como a energia dos eletrões nos átomos está quantizada, os eletrões só podem absorver ou emitir fotões com energias iguais à diferença entre níveis energéticos permitidos. Assim, as frequências absorvidas numa transição ascendente coincidem exatamente com as frequências emitidas na transição inversa.`
+      },
+      {
+        id: 9,
+        unit: `1.2`,
+        unitLabel: `1.2 · Energia dos Eletrões`,
+        subtopic: `1.2.3 · Espetro do hidrogénio e transições`,
+        type: `mc`,
+        stem: `No átomo de hidrogénio, a energia do eletrão no nível n é dada por En = −(2,18 × 10⁻¹⁸) / n² J. Quando o eletrão efetua a transição representada de n = 4 para n = 2, que fenómeno ocorre e a que série espetral e zona do espetro pertence a radiação?`,
+        diagram: `h_levels`,
+        options: [
+          `Emissão de um fotão; Série de Balmer (zona da luz visível)`,
+          `Absorção de um fotão; Série de Balmer (zona da luz visível)`,
+          `Emissão de um fotão; Série de Lyman (zona do ultravioleta)`,
+          `Emissão de um fotão; Série de Paschen (zona do infravermelho)`
+        ],
+        correctIndex: 0,
+        formula: `n_i = 4 → n_f = 2 (n_f < n_i ⇒ emissão)  |  E_fotão = |E₂ − E₄| = 4,09 × 10⁻¹⁹ J`,
+        explanation: `Como o nível final (n_f = 2) é inferior ao inicial (n_i = 4), o eletrão desexcita-se (ΔE < 0), emitindo um fotão de energia |ΔE| = 4,09 × 10⁻¹⁹ J. Todas as transições eletrónicas do átomo de hidrogénio que terminam em n = 2 constituem a Série de Balmer, situada na zona da luz visível (Lyman termina em n = 1, no UV; Paschen termina em n = 3, no IV).`
+      },
+      {
+        id: 10,
+        unit: `1.2`,
+        unitLabel: `1.2 · Energia dos Eletrões`,
+        subtopic: `1.2.4 · Espetroscopia fotoeletrónica (PES)`,
+        type: `mc`,
+        stem: `Numa análise por espetroscopia fotoeletrónica (PES), incidiu-se radiação de energia E_radiação = 4,50 × 10⁻¹⁸ J sobre átomos gasosos de um elemento, medindo-se para os eletrões ejetados de um dado subnível uma energia cinética E_c = 1,20 × 10⁻¹⁸ J. Qual é a energia de remoção (E_remoção) desses eletrões e a energia que possuíam no subnível (E_eletrão)?`,
+        diagram: null,
+        options: [
+          `E_remoção = 3,30 × 10⁻¹⁸ J e E_eletrão = −3,30 × 10⁻¹⁸ J`,
+          `E_remoção = 5,70 × 10⁻¹⁸ J e E_eletrão = −5,70 × 10⁻¹⁸ J`,
+          `E_remoção = 3,30 × 10⁻¹⁸ J e E_eletrão = +3,30 × 10⁻¹⁸ J`,
+          `E_remoção = 1,20 × 10⁻¹⁸ J e E_eletrão = −4,50 × 10⁻¹⁸ J`
+        ],
+        correctIndex: 0,
+        formula: `E_radiação = E_remoção + E_c  ⇒  E_remoção = 4,50×10⁻¹⁸ − 1,20×10⁻¹⁸ = 3,30×10⁻¹⁸ J`,
+        explanation: `Por conservação da energia na espetroscopia fotoeletrónica, E_radiação = E_remoção + E_c, donde E_remoção = (4,50 − 1,20) × 10⁻¹⁸ = 3,30 × 10⁻¹⁸ J. Como a referência zero corresponde ao eletrão livre infinitamente afastado do núcleo (E_∞ = 0 J), a energia do eletrão ligado no átomo é negativa e simétrica da energia de remoção: E_eletrão = −E_remoção = −3,30 × 10⁻¹⁸ J.`
+      },
+      {
+        id: 11,
+        unit: `1.2`,
+        unitLabel: `1.2 · Energia dos Eletrões`,
+        subtopic: `1.2.4 · Modelo quântico e orbitais`,
+        type: `tf`,
+        stem: `No modelo quântico do átomo, uma orbital atómica designa uma órbita circular bem definida percorrida pelo eletrão em torno do núcleo, podendo cada orbital p acomodar até 3 eletrões.`,
+        diagram: null,
+        options: [`Verdadeiro`, `Falso`],
+        correctIndex: 1,
+        formula: `Capacidade máxima de qualquer orbital: 2 e⁻ (Princípio da Exclusão de Pauli)`,
+        explanation: `A afirmação é falsa por dois motivos: primeiro, o modelo quântico abandonou a ideia de órbitas definidas, definindo orbital atómica como a região do espaço em torno do núcleo onde existe elevada probabilidade de encontrar o eletrão; segundo, pelo Princípio da Exclusão de Pauli, qualquer orbital comporta no máximo 2 eletrões com spins opostos (o subnível p tem 3 orbitais degeneradas — px, py, pz — comportando no total até 6 eletrões).`
+      },
+      {
+        id: 12,
+        unit: `1.2`,
+        unitLabel: `1.2 · Energia dos Eletrões`,
+        subtopic: `1.2.4 · Configuração eletrónica e Regra de Hund`,
+        type: `mc`,
+        stem: `De acordo com os princípios de preenchimento das orbitais (Aufbau, Pauli e Regra de Hund), qual é a configuração eletrónica do átomo de oxigénio (Z = 8) no estado fundamental e quantos eletrões desemparelhados possui?`,
+        diagram: null,
+        options: [
+          `1s² 2s² 2p⁴, com 2 eletrões desemparelhados`,
+          `1s² 2s² 2p⁴, com 0 eletrões desemparelhados`,
+          `1s² 2s² 2p³ 3s¹, com 4 eletrões desemparelhados`,
+          `1s² 2s² 2p⁴, com 4 eletrões desemparelhados`
+        ],
+        correctIndex: 0,
+        formula: `O (Z=8): 1s² 2s² 2p⁴  →  orbitais 2p: [↑↓] [↑ ] [↑ ]`,
+        explanation: `Os 8 eletrões ocupam primeiro as orbitais de menor energia: 1s² (2 e⁻), 2s² (2 e⁻) e 2p⁴ (4 e⁻). Pela Regra de Hund, ao preencher as 3 orbitais degeneradas 2p, os 3 primeiros eletrões distribuem-se por orbitais diferentes com spins paralelos e o 4.º emparelha numa delas, restando 2 eletrões desemparelhados.`
+      },
+      {
+        id: 13,
+        unit: `1.3`,
+        unitLabel: `1.3 · Tabela Periódica`,
+        subtopic: `1.3.1 · Evolução histórica da TP`,
+        type: `tf`,
+        stem: `Dmitri Mendeleev (1869) organizou os elementos químicos conhecidos por ordem crescente de número atómico (Z), tendo sido Henry Moseley (1913) quem posteriormente estabeleceu a ordenação por massa atómica relativa.`,
+        diagram: null,
+        options: [`Verdadeiro`, `Falso`],
+        correctIndex: 1,
+        formula: `Mendeleev (1869): massa atómica relativa  →  Moseley (1913): número atómico (Z)`,
+        explanation: `A afirmação é falsa porque os critérios históricos estão trocados. Foi Dmitri Mendeleev (1869) quem organizou os elementos por ordem crescente de massa atómica relativa (agrupando famílias químicas e prevendo elementos por descobrir). Mais tarde, Henry Moseley (1913) demonstrou que a ordenação correta da Tabela Periódica deve seguir a ordem crescente de número atómico (Z).`
+      },
+      {
+        id: 14,
+        unit: `1.3`,
+        unitLabel: `1.3 · Tabela Periódica`,
+        subtopic: `1.3.2 · Localização na Tabela Periódica`,
+        type: `mc`,
+        stem: `Um átomo de um elemento representativo apresenta, no estado fundamental, a configuração eletrónica 1s² 2s² 2p⁶ 3s² 3p⁵. Em que período, grupo e bloco da Tabela Periódica se localiza, e a que família pertence?`,
+        diagram: null,
+        options: [
+          `3.º Período, Grupo 17, Bloco p — Halogéneos`,
+          `3.º Período, Grupo 7, Bloco p — Metais de transição`,
+          `5.º Período, Grupo 17, Bloco p — Halogéneos`,
+          `3.º Período, Grupo 15, Bloco s — Calcogéneos`
+        ],
+        correctIndex: 0,
+        formula: `Período = n_máx = 3  |  Bloco = p  |  Grupo (bloco p) = 10 + (2 + 5) = 17`,
+        explanation: `O maior nível ocupado é n = 3, logo o elemento pertence ao 3.º Período. A orbital de maior energia preenchida é do tipo p (3p), situando-o no Bloco p. Como tem 7 eletrões de valência (3s² 3p⁵), o seu grupo é 10 + 7 = 17, correspondendo à família dos Halogéneos (neste caso, o cloro).`
+      },
+      {
+        id: 15,
+        unit: `1.3`,
+        unitLabel: `1.3 · Tabela Periódica`,
+        subtopic: `1.3.3 · Propriedades periódicas ao longo do período`,
+        type: `mc`,
+        stem: `Considerando os elementos representativos do 2.º período lítio (₃Li), carbono (₆C) e flúor (₉F), como variam o raio atómico e a energia de ionização ao longo do período, da esquerda para a direita?`,
+        diagram: `periodic_trends`,
+        options: [
+          `O raio atómico diminui e a energia de ionização tende a aumentar`,
+          `O raio atómico aumenta e a energia de ionização diminui devido ao aumento de Z`,
+          `O raio atómico diminui e a energia de ionização diminui por terem o mesmo n`,
+          `O raio atómico mantém-se constante, variando apenas ao longo dos grupos`
+        ],
+        correctIndex: 0,
+        formula: `Ao longo do período (→): n constante, Z aumenta ⇒ r_atómico ↓ e E_i ↑`,
+        explanation: `Ao longo de um período (da esquerda para a direita), os eletrões de valência ocupam o mesmo nível de energia (n = 2), enquanto a carga nuclear (Z) aumenta progressivamente. Isto intensifica a força atrativa sobre a nuvem eletrónica, pelo que o raio atómico diminui (r_F < r_C < r_Li) e torna-se mais difícil remover um eletrão de valência, aumentando a energia de ionização (E_i(Li) < E_i(C) < E_i(F)).`
+      },
+      {
+        id: 16,
+        unit: `1.3`,
+        unitLabel: `1.3 · Tabela Periódica`,
+        subtopic: `1.3.3 · Propriedades periódicas ao longo do grupo`,
+        type: `mc`,
+        stem: `Por que razão o raio atómico aumenta e a energia de ionização diminui quando se desce ao longo de um grupo (de cima para baixo) na Tabela Periódica?`,
+        diagram: null,
+        options: [
+          `Porque aumenta o número de níveis de energia ocupados, ficando os eletrões de valência mais afastados e mais blindados face ao núcleo`,
+          `Porque o número atómico (Z) diminui ao descer num grupo, enfraquecendo a carga nuclear`,
+          `Porque os eletrões de valência passam a ocupar níveis com menor energia potencial`,
+          `Porque o número de eletrões de valência aumenta de cima para baixo no mesmo grupo`
+        ],
+        correctIndex: 0,
+        formula: `Ao longo do grupo (↓): n_níveis ↑ ⇒ r_atómico ↑ e menor atração nuclear efetiva ⇒ E_i ↓`,
+        explanation: `Ao descer num grupo, todos os elementos possuem o mesmo número de eletrões de valência, mas aumenta o número de níveis de energia preenchidos. Os eletrões de valência ficam mais distantes e mais blindados pelos eletrões internos, aumentando o raio atómico e enfraquecendo a atração nuclear sobre o eletrão mais externo, o que reduz a energia de ionização.`
+      },
+      {
+        id: 17,
+        unit: `1.3`,
+        unitLabel: `1.3 · Tabela Periódica`,
+        subtopic: `1.3.4 · Espécies isoeletrónicas`,
+        type: `mc`,
+        stem: `O ião fluoreto (₉F⁻), o átomo de néon (₁₀Ne) e o ião sódio (₁₁Na⁺) são espécies isoeletrónicas (todas possuem 10 eletrões e configuração 1s² 2s² 2p⁶). Qual é a ordenação correta por ordem crescente de raio da partícula?`,
+        diagram: null,
+        options: [
+          `r(Na⁺) < r(Ne) < r(F⁻)`,
+          `r(F⁻) < r(Ne) < r(Na⁺)`,
+          `r(Ne) < r(Na⁺) < r(F⁻)`,
+          `r(Na⁺) = r(Ne) = r(F⁻)`
+        ],
+        correctIndex: 0,
+        formula: `Mesmo n.º de eletrões (10 e⁻): Z(Na⁺)=11 > Z(Ne)=10 > Z(F⁻)=9 ⇒ r_catião < r_neutro < r_anião`,
+        explanation: `Entre espécies isoeletrónicas, a nuvem eletrónica tem o mesmo número de eletrões, pelo que o raio é governado pela carga nuclear (Z). Quanto maior for o número de protões no núcleo, mais fortemente a nuvem eletrónica é atraída e menor é o raio da partícula: Z(Na⁺) = 11 > Z(Ne) = 10 > Z(F⁻) = 9, logo r(Na⁺) < r(Ne) < r(F⁻).`
+      },
+      {
+        id: 18,
+        unit: `1.3`,
+        unitLabel: `1.3 · Tabela Periódica`,
+        subtopic: `1.3.4 · Reatividade e formação de iões`,
+        type: `tf`,
+        stem: `Os gases nobres (Grupo 18) apresentam elevada estabilidade química devido ao preenchimento completo do seu subnível de valência (ns² np⁶, ou 1s² no hélio), enquanto os metais alcalinos (Grupo 1) são muito reativos e tendem a formar catiões monopositivos (X⁺) isoeletrónicos com o gás nobre do período anterior.`,
+        diagram: null,
+        options: [`Verdadeiro`, `Falso`],
+        correctIndex: 0,
+        formula: `Grupo 1 (ns¹) → X⁺ (configuração do gás nobre do período anterior)`,
+        explanation: `A afirmação é verdadeira. A baixa reatividade dos gases nobres resulta da sua estrutura eletrónica de valência completa. Os metais alcalinos possuem baixa energia de ionização e 1 eletrão de valência (ns¹), que perdem facilmente para originar iões monopositivos (X⁺) estáveis com a configuração do gás nobre do período anterior.`
+      },
+      {
+        id: 19,
+        unit: `AL`,
+        unitLabel: `AL 1.1–1.3 · Laboratório`,
+        subtopic: `AL 1.1 · Medição e gota de água`,
+        type: `mc`,
+        stem: `Na Atividade Laboratorial AL 1.1 (Volume e número de moléculas de uma gota de água), por que razão se mede a massa ou o volume de um elevado número de gotas (por exemplo, 50 ou 100 gotas) em vez de medir diretamente uma única gota isolada?`,
+        diagram: null,
+        options: [
+          `Porque uma única gota apresenta massa e volume muito pequenos face à menor divisão da escala, permitindo assim reduzir a incerteza relativa da medição de uma gota`,
+          `Porque a constante de Avogadro (NA) apenas se aplica a amostras com volume superior a 10 mL`,
+          `Porque a massa molar da água varia com o número de gotas recolhidas`,
+          `Porque as balanças digitais não têm incerteza associada quando se medem várias gotas`
+        ],
+        correctIndex: 0,
+        formula: `m_1gota = m_total / N_gotas  ⇒  incerteza_1gota = incerteza_balança / N_gotas`,
+        explanation: `Medir uma única gota (≈ 0,05 g) numa balança ou bureta introduziria um erro relativo muito elevado devido à incerteza de leitura do instrumento. Ao recolher um conjunto de N gotas (ex.: 50 ou 100), a massa e o volume totais são muito maiores do que a menor divisão da escala, diluindo a incerteza por N gotas e melhorando a exatidão do valor médio por gota.`
+      },
+      {
+        id: 20,
+        unit: `AL`,
+        unitLabel: `AL 1.1–1.3 · Laboratório`,
+        subtopic: `AL 1.1 / AL 1.3 · Incerteza de leitura`,
+        type: `tf`,
+        stem: `Numa atividade laboratorial em que se utiliza uma balança digital cuja menor divisão da escala é 0,001 g, a incerteza absoluta associada à leitura da massa nesse instrumento é 0,001 g.`,
+        diagram: null,
+        options: [`Verdadeiro`, `Falso`],
+        correctIndex: 0,
+        formula: `Instrumento digital: incerteza de leitura = menor divisão da escala`,
+        explanation: `A afirmação é verdadeira. Nos instrumentos de medição digitais (como uma balança analítica ou semi-analítica com resolução de 0,001 g), a incerteza de leitura associada a uma medição corresponde à menor divisão da escala (ao contrário dos instrumentos analógicos, onde é geralmente metade da menor divisão).`
+      },
+      {
+        id: 21,
+        unit: `AL`,
+        unitLabel: `AL 1.1–1.3 · Laboratório`,
+        subtopic: `AL 1.1 · Número de moléculas numa gota`,
+        type: `mc`,
+        stem: `Num ensaio da AL 1.1, recolheram-se 50 gotas de água num recipiente previamente tarado, registando-se uma massa total de 2,50 g (M(H₂O) = 18,02 g mol⁻¹; NA = 6,022 × 10²³ mol⁻¹). Quantas moléculas de água existem, aproximadamente, numa só gota?`,
+        diagram: null,
+        options: [
+          `1,7 × 10²¹ moléculas`,
+          `8,4 × 10²² moléculas`,
+          `3,0 × 10²² moléculas`,
+          `2,8 × 10⁻³ moléculas`
+        ],
+        correctIndex: 0,
+        formula: `m_gota = 2,50 / 50 = 0,0500 g  |  n = 0,0500 / 18,02 = 2,775 × 10⁻³ mol  |  N = n × NA`,
+        explanation: `1.º) Massa de uma gota: m = 2,50 g / 50 = 0,0500 g. 2.º) Quantidade de matéria numa gota: n = m / M = 0,0500 / 18,02 = 2,775 × 10⁻³ mol. 3.º) Número de moléculas: N = n × NA = 2,775 × 10⁻³ × 6,022 × 10²³ = 1,67 × 10²¹ ≈ 1,7 × 10²¹ moléculas.`
+      },
+      {
+        id: 22,
+        unit: `AL`,
+        unitLabel: `AL 1.1–1.3 · Laboratório`,
+        subtopic: `AL 1.2 · Testes de chama`,
+        type: `mc`,
+        stem: `Na Atividade Laboratorial AL 1.2 (Testes de chama), identificam-se elementos químicos em sais desconhecidos ao aquecê-los na chama de um bico de Bunsen. Qual é a origem física da cor característica emitida na chama por cada catião metálico?`,
+        diagram: null,
+        options: [
+          `A energia da chama excita os eletrões do elemento para níveis superiores; na desexcitação, os eletrões emitem fotões de energia bem definida na zona do visível`,
+          `O calor arranca todos os eletrões dos átomos, originando um espetro contínuo idêntico em todos os sais`,
+          `Os protões do núcleo absorvem a luz azul da chama e refletem radiação infravermelha`,
+          `A cor resulta exclusivamente da decomposição térmica do anião presente no sal`
+        ],
+        correctIndex: 0,
+        formula: `Aquecimento → Excitação eletrónica (n_i → n_f) → Desexcitação com emissão de fotão visível`,
+        explanation: `A energia térmica da chama promove os eletrões de valência dos átomos/iões do elemento para níveis de energia mais elevados (estados excitados). Como esses estados são instáveis, os eletrões regressam a níveis de menor energia, emitindo fotões com energias características (Efotão = |ΔE|) que, quando pertencem à faixa visível, conferem uma cor específica à chama.`
+      },
+      {
+        id: 23,
+        unit: `AL`,
+        unitLabel: `AL 1.1–1.3 · Laboratório`,
+        subtopic: `AL 1.2 · Identificação de sais`,
+        type: `tf`,
+        stem: `Num ensaio laboratorial da AL 1.2, tanto o cloreto de sódio (NaCl) como o nitrato de sódio (NaNO₃) originam a mesma cor característica amarelo-alaranjada na chama, porque a emissão luminosa observada resulta das transições eletrónicas do elemento sódio.`,
+        diagram: null,
+        options: [`Verdadeiro`, `Falso`],
+        correctIndex: 0,
+        formula: `Espetro de emissão = «impressão digital» do elemento metálico (Na)`,
+        explanation: `A afirmação é verdadeira. Nos testes de chama realizados com sais de metais alcalinos e alcalinoterrosos, o espetro de emissão visível é característico do catião metálico (neste caso, o sódio), funcionando como a sua «impressão digital» independentemente do anião (cloreto ou nitrato) presente no sal.`
+      },
+      {
+        id: 24,
+        unit: `AL`,
+        unitLabel: `AL 1.1–1.3 · Laboratório`,
+        subtopic: `AL 1.3 · Picnometria de sólidos`,
+        type: `mc`,
+        stem: `Na Atividade Laboratorial AL 1.3 (Densidade relativa de metais por picnometria de sólidos), realizam-se a temperatura constante três pesagens representadas no esquema: m_A (amostra metálica), m_B (picnómetro cheio de água) e m_C (picnómetro com água e o metal submerso). Qual é a expressão correta da massa de água deslocada pelo metal e da densidade relativa (d) do metal?`,
+        diagram: `pycnometry`,
+        options: [
+          `m_água deslocada = m_A + m_B − m_C  e  d = m_A / (m_A + m_B − m_C)`,
+          `m_água deslocada = m_C − m_B  e  d = m_A / (m_C − m_B)`,
+          `m_água deslocada = m_C − m_A − m_B  e  d = (m_C − m_B) / m_A`,
+          `m_água deslocada = m_B − m_C  e  d = m_A / (m_B − m_C)`
+        ],
+        correctIndex: 0,
+        formula: `V_metal = V_água deslocada  ⇒  d = ρ_metal / ρ_água = m_metal / m_água deslocada`,
+        explanation: `Antes de introduzir o metal no picnómetro, a massa conjunta do picnómetro cheio de água e do metal é m_A + m_B. Ao submergir o metal e fechar o picnómetro, é expulso um volume de água exatamente igual ao volume do metal, passando a massa total medida a ser m_C. Logo, m_água deslocada = m_A + m_B − m_C, e a densidade relativa do metal face à água é d = m_A / (m_A + m_B − m_C).`
+      }
+    ];
+
+    const UNIT_META = [
+      { key: `1.1`, label: `1.1 Massa e Tamanho dos Átomos` },
+      { key: `1.2`, label: `1.2 Energia dos Eletrões nos Átomos` },
+      { key: `1.3`, label: `1.3 Tabela Periódica` },
+      { key: `AL`,  label: `AL 1.1–1.3 Atividades Laboratoriais` }
+    ];
+
+    let appState = {
+      answers: {},       // { [questionId]: chosenIndex }
+      filter: `all`,
+      currentId: 1,
+      viewMode: `quiz`,  // 'quiz' | 'summary'
+      reviewFilter: `all`,
+      streak: 0,
+      bestStreak: 0
+    };
+
+    function getFilteredQuestions() {
+      if (appState.filter === `all`) return QUESTIONS;
+      return QUESTIONS.filter(function(q) { return q.unit === appState.filter; });
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS.find(function(q) { return q.id === id; }) || QUESTIONS[0];
+    }
+
+    function buildDiagramMarkup(type) {
+      if (type === `atom_scale`) {
+        return `
+          <svg viewBox="0 0 560 130" width="100%" height="130" role="img" aria-hidden="true">
+            <rect x="4" y="4" width="552" height="122" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+            <circle cx="135" cy="65" r="46" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <circle cx="135" cy="65" r="4.5" fill="var(--primary)" />
+            <line x1="135" y1="65" x2="181" y2="65" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="196" y="45" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">ESCALA ATÓMICA</text>
+            <text x="196" y="65" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">Raio do átomo ≈ 10⁻¹⁰ m (100 pm)</text>
+            <text x="196" y="85" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Raio do núcleo ≈ 10⁻¹⁵ a 10⁻¹⁴ m (1–10 fm)</text>
+            <text x="196" y="105" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">Núcleo: ~99,9% da massa · diâmetro 10⁴–10⁵× menor</text>
+          </svg>
+          <span class="diagram-caption">Esquema conceptual da distribuição espacial de massa e tamanho no átomo (fora de escala)</span>
+        `;
+      }
+      if (type === `h_levels`) {
+        return `
+          <svg viewBox="0 0 560 155" width="100%" height="155" role="img" aria-hidden="true">
+            <rect x="4" y="4" width="552" height="147" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+            <line x1="80" y1="24" x2="430" y2="24" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 3" />
+            <text x="24" y="28" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">n = ∞</text>
+            <text x="442" y="28" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">0 J (eletrão livre)</text>
+
+            <line x1="80" y1="46" x2="430" y2="46" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="24" y="50" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">n = 4</text>
+            <text x="442" y="50" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">−0,136 × 10⁻¹⁸ J</text>
+
+            <line x1="80" y1="68" x2="430" y2="68" stroke="var(--on-surface-variant)" stroke-width="1.2" />
+            <text x="24" y="72" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">n = 3</text>
+            <text x="442" y="72" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">−0,242 × 10⁻¹⁸ J</text>
+
+            <line x1="80" y1="98" x2="430" y2="98" stroke="var(--secondary)" stroke-width="2" />
+            <text x="24" y="102" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">n = 2</text>
+            <text x="442" y="102" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">−0,545 × 10⁻¹⁸ J</text>
+
+            <line x1="80" y1="134" x2="430" y2="134" stroke="var(--on-surface)" stroke-width="2" />
+            <text x="24" y="138" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">n = 1</text>
+            <text x="442" y="138" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">−2,18 × 10⁻¹⁸ J</text>
+
+            <line x1="255" y1="47" x2="255" y2="91" stroke="var(--data-2)" stroke-width="2.5" />
+            <polygon points="255,97 249,87 261,87" fill="var(--data-2)" />
+            <text x="267" y="78" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">n = 4 → n = 2 (ΔE = ?)</text>
+          </svg>
+          <span class="diagram-caption">Diagrama de níveis de energia do átomo de hidrogénio (transição assinalada)</span>
+        `;
+      }
+      if (type === `periodic_trends`) {
+        return `
+          <svg viewBox="0 0 560 112" width="100%" height="112" role="img" aria-hidden="true">
+            <rect x="4" y="4" width="552" height="104" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+            <text x="20" y="25" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">2.º PERÍODO (n = 2) · Z CRESCENTE →</text>
+            <rect x="20" y="36" width="84" height="46" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+            <text x="62" y="56" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">₃Li</text>
+            <text x="62" y="73" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Grupo 1 · 2s¹</text>
+
+            <rect x="238" y="36" width="84" height="46" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+            <text x="280" y="56" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">₆C</text>
+            <text x="280" y="73" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Grupo 14 · 2p²</text>
+
+            <rect x="456" y="36" width="84" height="46" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+            <text x="498" y="56" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15" font-weight="600">₉F</text>
+            <text x="498" y="73" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Grupo 17 · 2p⁵</text>
+
+            <line x1="114" y1="59" x2="224" y2="59" stroke="var(--secondary)" stroke-width="2" />
+            <polygon points="230,59 221,54 221,64" fill="var(--secondary)" />
+            <line x1="332" y1="59" x2="442" y2="59" stroke="var(--secondary)" stroke-width="2" />
+            <polygon points="448,59 439,54 439,64" fill="var(--secondary)" />
+            <text x="280" y="99" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">Como variam r_atómico e E_i neste sentido?</text>
+          </svg>
+          <span class="diagram-caption">Elementos representativos do 2.º período analisados na questão</span>
+        `;
+      }
+      if (type === `pycnometry`) {
+        return `
+          <svg viewBox="0 0 560 125" width="100%" height="125" role="img" aria-hidden="true">
+            <rect x="4" y="4" width="552" height="117" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+            <rect x="20" y="18" width="158" height="88" rx="3" fill="var(--background)" stroke="var(--outline-variant)" />
+            <text x="99" y="36" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">PESAGEM A (m_A)</text>
+            <polygon points="84,78 96,52 114,56 108,82" fill="var(--data-context)" stroke="var(--on-surface)" stroke-width="1.2" />
+            <text x="99" y="98" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Amostra de metal seco</text>
+
+            <rect x="201" y="18" width="158" height="88" rx="3" fill="var(--background)" stroke="var(--outline-variant)" />
+            <text x="280" y="36" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">PESAGEM B (m_B)</text>
+            <path d="M268,46 L292,46 L292,55 L304,78 L256,78 L268,55 Z" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="280" y="98" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Picnómetro + água (20 °C)</text>
+
+            <rect x="382" y="18" width="158" height="88" rx="3" fill="var(--background)" stroke="var(--outline-variant)" />
+            <text x="461" y="36" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">PESAGEM C (m_C)</text>
+            <path d="M449,46 L473,46 L473,55 L485,78 L437,78 L449,55 Z" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.5" />
+            <polygon points="455,75 460,64 469,66 466,76" fill="var(--on-surface)" />
+            <text x="461" y="98" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Picnómetro + água + metal</text>
+          </svg>
+          <span class="diagram-caption">AL 1.3 — Procedimento de três pesagens por picnometria de sólidos</span>
+        `;
+      }
+      return ``;
+    }
+
+    function computeStats(subset) {
+      const list = subset || QUESTIONS;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      list.forEach(function(q) {
+        if (Object.prototype.hasOwnProperty.call(appState.answers, q.id)) {
+          answered += 1;
+          if (appState.answers[q.id] === q.correctIndex) {
+            correct += 1;
+          } else {
+            wrong += 1;
+          }
+        }
+      });
+      const pct = answered > 0 ? Math.round((correct / answered) * 100) : null;
+      return { total: list.length, answered: answered, correct: correct, wrong: wrong, pct: pct };
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            answers: appState.answers,
+            filter: appState.filter,
+            currentId: appState.currentId,
+            viewMode: appState.viewMode,
+            reviewFilter: appState.reviewFilter,
+            streak: appState.streak,
+            bestStreak: appState.bestStreak
+          });
+        } catch (err) {
+          // Ignore persistence errors silently in non-shim preview
+        }
+      }
+    }
+
+    function renderKPIs() {
+      const globalStats = computeStats(QUESTIONS);
+      const progressEl = document.getElementById(`kpi-progress`);
+      const barEl = document.getElementById(`kpi-progress-bar`);
+      const accEl = document.getElementById(`kpi-accuracy`);
+      const countsEl = document.getElementById(`kpi-counts`);
+      const streakEl = document.getElementById(`kpi-streak`);
+      const bestStreakEl = document.getElementById(`kpi-best-streak`);
+      const statusEl = document.getElementById(`kpi-status`);
+      const remainingEl = document.getElementById(`kpi-remaining`);
+
+      if (progressEl) progressEl.textContent = `${globalStats.answered} / ${globalStats.total}`;
+      if (barEl) barEl.style.width = `${Math.round((globalStats.answered / globalStats.total) * 100)}%`;
+      if (accEl) accEl.textContent = globalStats.pct === null ? `—` : `${globalStats.pct}%`;
+      if (countsEl) countsEl.textContent = `${globalStats.correct} certas · ${globalStats.wrong} erradas`;
+      if (streakEl) streakEl.textContent = String(appState.streak);
+      if (bestStreakEl) bestStreakEl.textContent = `Melhor série: ${appState.bestStreak}`;
+
+      const remaining = globalStats.total - globalStats.answered;
+      if (statusEl) statusEl.textContent = remaining === 0 ? `Concluído` : `Em curso`;
+      if (remainingEl) {
+        remainingEl.textContent = remaining === 0
+          ? `Todas respondidas — vê o Balanço Final`
+          : `Faltam ${remaining} ${remaining === 1 ? `questão` : `questões`}`;
+      }
+    }
+
+    function renderSidebarBreakdown() {
+      const container = document.getElementById(`sidebar-breakdown`);
+      if (!container) return;
+
+      container.innerHTML = UNIT_META.map(function(u) {
+        const subset = QUESTIONS.filter(function(q) { return q.unit === u.key; });
+        const st = computeStats(subset);
+        const pctWidth = st.answered > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        const statText = st.answered === 0
+          ? `0 / ${st.total} resp.`
+          : `${st.correct}/${st.answered} certas (${st.pct}%)`;
+        return `
+          <div class="unit-row">
+            <div class="unit-row-top">
+              <span class="unit-row-name">${u.label}</span>
+              <span class="unit-row-stat">${statText}</span>
+            </div>
+            <div class="unit-bar-track" aria-hidden="true">
+              <div class="unit-bar-fill" style="width: ${pctWidth}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderFilterButtons() {
+      const buttons = document.querySelectorAll(`#filter-group .filter-btn`);
+      buttons.forEach(function(btn) {
+        if (btn.dataset.filter === appState.filter) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      });
+
+      const navLabel = document.getElementById(`nav-strip-label`);
+      if (navLabel) {
+        if (appState.filter === `all`) {
+          navLabel.textContent = `Navegação rápida — Todas as unidades (24)`;
+        } else {
+          const found = UNIT_META.find(function(u) { return u.key === appState.filter; });
+          navLabel.textContent = found ? `Navegação rápida — ${found.label}` : `Navegação rápida`;
+        }
+      }
+    }
+
+    function renderQuestionPills() {
+      const container = document.getElementById(`question-pills`);
+      if (!container) return;
+      const list = getFilteredQuestions();
+      container.innerHTML = list.map(function(q, idx) {
+        const hasAns = Object.prototype.hasOwnProperty.call(appState.answers, q.id);
+        const isCorrect = hasAns && appState.answers[q.id] === q.correctIndex;
+        const cls = [`q-pill`];
+        if (hasAns) cls.push(isCorrect ? `is-correct` : `is-wrong`);
+        if (q.id === appState.currentId) cls.push(`is-current`);
+        const num = String(q.id).padStart(2, `0`);
+        const statusWord = !hasAns ? `por responder` : (isCorrect ? `correta` : `incorreta`);
+        return `<button type="button" class="${cls.join(` `)}" onclick="goToQuestion(${q.id})" aria-label="Questão ${q.id} (${statusWord})">${num}</button>`;
+      }).join(``);
+    }
+
+    function renderActiveQuestion() {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+
+      let activeIdx = list.findIndex(function(q) { return q.id === appState.currentId; });
+      if (activeIdx === -1) {
+        activeIdx = 0;
+        appState.currentId = list[0].id;
+      }
+      const q = list[activeIdx];
+
+      const idxLabel = document.getElementById(`q-index-label`);
+      const unitTag = document.getElementById(`q-unit-tag`);
+      const typeTag = document.getElementById(`q-type-tag`);
+      const subtopicEl = document.getElementById(`q-subtopic-label`);
+      const stemEl = document.getElementById(`q-stem`);
+      const diagEl = document.getElementById(`q-diagram-container`);
+      const optionsEl = document.getElementById(`q-options`);
+      const feedbackEl = document.getElementById(`q-feedback`);
+      const prevBtn = document.getElementById(`btn-prev`);
+      const nextBtn = document.getElementById(`btn-next`);
+
+      if (idxLabel) {
+        idxLabel.textContent = `QUESTÃO ${String(activeIdx + 1).padStart(2, `0`)} / ${String(list.length).padStart(2, `0`)} (N.º ${String(q.id).padStart(2, `0`)})`;
+      }
+      if (unitTag) unitTag.textContent = q.unitLabel;
+      if (typeTag) typeTag.textContent = q.type === `tf` ? `VERDADEIRO / FALSO` : `ESCOLHA MÚLTIPLA`;
+      if (subtopicEl) subtopicEl.textContent = q.subtopic;
+      if (stemEl) stemEl.textContent = q.stem;
+
+      if (diagEl) {
+        if (q.diagram) {
+          diagEl.innerHTML = buildDiagramMarkup(q.diagram);
+          diagEl.classList.remove(`is-hidden`);
+        } else {
+          diagEl.innerHTML = ``;
+          diagEl.classList.add(`is-hidden`);
+        }
+      }
+
+      const hasAnswered = Object.prototype.hasOwnProperty.call(appState.answers, q.id);
+      const chosenIdx = hasAnswered ? appState.answers[q.id] : -1;
+      const letters = q.type === `tf` ? [`V`, `F`] : [`A`, `B`, `C`, `D`];
+
+      if (optionsEl) {
+        if (q.type === `tf`) {
+          optionsEl.classList.add(`is-tf`);
+        } else {
+          optionsEl.classList.remove(`is-tf`);
+        }
+
+        optionsEl.innerHTML = q.options.map(function(optText, idx) {
+          const cls = [`option-btn`];
+          if (hasAnswered) {
+            if (idx === q.correctIndex) {
+              cls.push(`is-correct`);
+            } else if (idx === chosenIdx) {
+              cls.push(`is-wrong`);
+            } else {
+              cls.push(`is-dimmed`);
+            }
+          }
+          const disabledAttr = hasAnswered ? `disabled` : ``;
+          return `
+            <button type="button" class="${cls.join(` `)}" ${disabledAttr} onclick="selectOption(${q.id}, ${idx})">
+              <span class="option-letter">${letters[idx]}</span>
+              <span class="option-text">${optText}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (feedbackEl) {
+        if (hasAnswered) {
+          const isCorrect = chosenIdx === q.correctIndex;
+          feedbackEl.className = `feedback-panel ${isCorrect ? `is-positive` : `is-negative`}`;
+          const verdictIcon = isCorrect
+            ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`
+            : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+          const verdictText = isCorrect
+            ? `Resposta Correta (${letters[q.correctIndex]})`
+            : `Resposta Incorreta — A opção correta é ${letters[q.correctIndex]}`;
+          feedbackEl.innerHTML = `
+            <div class="feedback-header">
+              <span class="feedback-verdict">${verdictIcon} ${verdictText}</span>
+              <span class="feedback-ref">${q.subtopic}</span>
+            </div>
+            <div class="feedback-formula">${q.formula}</div>
+            <p class="feedback-explanation">${q.explanation}</p>
+          `;
+          feedbackEl.classList.remove(`is-hidden`);
+        } else {
+          feedbackEl.innerHTML = ``;
+          feedbackEl.classList.add(`is-hidden`);
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = activeIdx === 0;
+      if (nextBtn) {
+        if (activeIdx === list.length - 1) {
+          nextBtn.textContent = `Ver Balanço Final →`;
+        } else {
+          nextBtn.textContent = `Próxima →`;
+        }
+      }
+    }
+
+    function renderSummary() {
+      const globalStats = computeStats(QUESTIONS);
+      const scorePctEl = document.getElementById(`summary-score-pct`);
+      const badgeEl = document.getElementById(`summary-badge`);
+      const verdictEl = document.getElementById(`summary-verdict-text`);
+      const tbodyEl = document.getElementById(`summary-table-body`);
+      const recEl = document.getElementById(`summary-recommendations`);
+      const revListEl = document.getElementById(`review-list`);
+
+      const finalPct = Math.round((globalStats.correct / globalStats.total) * 100);
+      if (scorePctEl) scorePctEl.textContent = `${finalPct}% (${globalStats.correct}/${globalStats.total})`;
+
+      let badgeText = `EM PROGRESSO`;
+      let verdictMsg = `Respondeste a ${globalStats.answered} de ${globalStats.total} questões. Continua para concluir a autoavaliação.`;
+      if (globalStats.answered === globalStats.total) {
+        if (finalPct >= 85) {
+          badgeText = `DOMÍNIO EXCELENTE`;
+          verdictMsg = `Excelente preparação! Demonstras sólido domínio conceptual, quantitativo e experimental das unidades 1.1–1.3 e AL 1.1–1.3.`;
+        } else if (finalPct >= 65) {
+          badgeText = `BOM DESEMPENHO`;
+          verdictMsg = `Bom nível de consolidação. Revê as questões falhadas para afinar cálculos, transições eletrónicas ou tendências periódicas.`;
+        } else if (finalPct >= 50) {
+          badgeText = `NÍVEL SUFICIENTE`;
+          verdictMsg = `Base positiva, mas há conceitos-chave a consolidar antes de testes ou exames nacionais.`;
+        } else {
+          badgeText = `REFORÇO RECOMENDADO`;
+          verdictMsg = `Revê os resumos das unidades onde registaste mais erros e resolve novamente as questões assinaladas.`;
+        }
+      }
+      if (badgeEl) badgeEl.textContent = badgeText;
+      if (verdictEl) verdictEl.textContent = verdictMsg;
+
+      if (tbodyEl) {
+        const unitRows = UNIT_META.map(function(u) {
+          const st = computeStats(QUESTIONS.filter(function(q) { return q.unit === u.key; }));
+          const pctStr = st.answered > 0 ? `${st.pct}%` : `—`;
+          return `
+            <tr>
+              <td>${u.label}</td>
+              <td class="num">${st.correct}</td>
+              <td class="num">${st.total}</td>
+              <td class="num">${pctStr}</td>
+            </tr>
+          `;
+        });
+        const mcStats = computeStats(QUESTIONS.filter(function(q) { return q.type === `mc`; }));
+        const tfStats = computeStats(QUESTIONS.filter(function(q) { return q.type === `tf`; }));
+        unitRows.push(`
+          <tr>
+            <td><strong>Tipologia: Escolha Múltipla</strong></td>
+            <td class="num">${mcStats.correct}</td>
+            <td class="num">${mcStats.total}</td>
+            <td class="num">${mcStats.answered > 0 ? `${mcStats.pct}%` : `—`}</td>
+          </tr>
+          <tr>
+            <td><strong>Tipologia: Verdadeiro / Falso</strong></td>
+            <td class="num">${tfStats.correct}</td>
+            <td class="num">${tfStats.total}</td>
+            <td class="num">${tfStats.answered > 0 ? `${tfStats.pct}%` : `—`}</td>
+          </tr>
+        `);
+        tbodyEl.innerHTML = unitRows.join(``);
+      }
+
+      if (recEl) {
+        const weakTopics = [];
+        QUESTIONS.forEach(function(q) {
+          if (Object.prototype.hasOwnProperty.call(appState.answers, q.id) && appState.answers[q.id] !== q.correctIndex) {
+            weakTopics.push(q.subtopic);
+          }
+        });
+        if (globalStats.answered === 0) {
+          recEl.textContent = `Ainda não respondeste a nenhuma questão. Volta ao quiz para iniciar o diagnóstico.`;
+        } else if (weakTopics.length === 0) {
+          recEl.textContent = `Sem erros registados até ao momento! Se ainda faltam questões por responder, conclui todas as 24 para validar todos os subtemas.`;
+        } else {
+          recEl.textContent = `Subtemas prioritários para revisão com base nas tuas respostas incorretas: ${weakTopics.join(`; `)}.`;
+        }
+      }
+
+      if (revListEl) {
+        const revBtns = document.querySelectorAll(`[data-rev]`);
+        revBtns.forEach(function(b) {
+          if (b.dataset.rev === appState.reviewFilter) {
+            b.classList.add(`is-active`);
+          } else {
+            b.classList.remove(`is-active`);
+          }
+        });
+
+        const filteredRev = QUESTIONS.filter(function(q) {
+          const hasAns = Object.prototype.hasOwnProperty.call(appState.answers, q.id);
+          if (appState.reviewFilter === `wrong`) {
+            return hasAns && appState.answers[q.id] !== q.correctIndex;
+          }
+          if (appState.reviewFilter === `unanswered`) {
+            return !hasAns;
+          }
+          return true;
+        });
+
+        if (filteredRev.length === 0) {
+          revListEl.innerHTML = `<div class="figure-card"><p style="margin:0;">Nenhuma questão corresponde a este filtro de revisão.</p></div>`;
+        } else {
+          revListEl.innerHTML = filteredRev.map(function(q) {
+            const hasAns = Object.prototype.hasOwnProperty.call(appState.answers, q.id);
+            const isCorrect = hasAns && appState.answers[q.id] === q.correctIndex;
+            const letters = q.type === `tf` ? [`V`, `F`] : [`A`, `B`, `C`, `D`];
+            const statusCls = !hasAns ? `` : (isCorrect ? `is-correct` : `is-wrong`);
+            const statusText = !hasAns
+              ? `Por responder`
+              : (isCorrect
+                ? `Correta (${letters[q.correctIndex]})`
+                : `Incorreta — respondeste ${letters[appState.answers[q.id]]}, correta: ${letters[q.correctIndex]}`);
+            return `
+              <article class="figure-card review-item ${statusCls}">
+                <div class="question-meta-row" style="border-bottom: 0; padding-bottom: 0;">
+                  <div class="question-meta-left">
+                    <span class="index-num">QUESTÃO ${String(q.id).padStart(2, `0`)}</span>
+                    <span class="unit-tag">${q.unitLabel}</span>
+                    <span class="dossier-meta">${statusText}</span>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-compact" onclick="openQuestionFromSummary(${q.id})">
+                    Abrir no Quiz
+                  </button>
+                </div>
+                <p style="margin: var(--space-xs) 0; font-weight: 600;">${q.stem}</p>
+                <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+                  <strong>Explicação:</strong> ${q.explanation}
+                </p>
+              </article>
+            `;
+          }).join(``);
+        }
+      }
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderSidebarBreakdown();
+      renderFilterButtons();
+      renderQuestionPills();
+      renderActiveQuestion();
+
+      const quizEl = document.getElementById(`quiz-workspace`);
+      const summaryEl = document.getElementById(`summary-workspace`);
+      const toggleBtn = document.getElementById(`toggle-summary-btn`);
+
+      if (appState.viewMode === `summary`) {
+        if (quizEl) quizEl.classList.add(`is-hidden`);
+        if (summaryEl) summaryEl.classList.remove(`is-hidden`);
+        if (toggleBtn) toggleBtn.textContent = `Voltar ao Quiz`;
+        renderSummary();
+      } else {
+        if (quizEl) quizEl.classList.remove(`is-hidden`);
+        if (summaryEl) summaryEl.classList.add(`is-hidden`);
+        if (toggleBtn) toggleBtn.textContent = `Balanço Final`;
+      }
+    }
+
+    function selectOption(questionId, optionIndex) {
+      if (Object.prototype.hasOwnProperty.call(appState.answers, questionId)) return;
+      const q = getQuestionById(questionId);
+      appState.answers[questionId] = optionIndex;
+
+      if (optionIndex === q.correctIndex) {
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) {
+          appState.bestStreak = appState.streak;
+        }
+      } else {
+        appState.streak = 0;
+      }
+
+      renderAll();
+      saveState();
+    }
+
+    function setFilter(filterKey) {
+      appState.filter = filterKey;
+      appState.viewMode = `quiz`;
+      const list = getFilteredQuestions();
+      if (list.length > 0) {
+        const stillInList = list.some(function(q) { return q.id === appState.currentId; });
+        if (!stillInList) {
+          appState.currentId = list[0].id;
+        }
+      }
+      renderAll();
+      saveState();
+    }
+
+    function goToQuestion(id) {
+      appState.currentId = id;
+      appState.viewMode = `quiz`;
+      renderAll();
+      saveState();
+    }
+
+    function openQuestionFromSummary(id) {
+      appState.filter = `all`;
+      appState.currentId = id;
+      appState.viewMode = `quiz`;
+      renderAll();
+      saveState();
+    }
+
+    function navigateQuestion(delta) {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+      const idx = list.findIndex(function(q) { return q.id === appState.currentId; });
+      const nextIdx = idx + delta;
+      if (nextIdx >= list.length) {
+        appState.viewMode = `summary`;
+        renderAll();
+        saveState();
+        return;
+      }
+      if (nextIdx >= 0 && nextIdx < list.length) {
+        appState.currentId = list[nextIdx].id;
+        renderAll();
+        saveState();
+      }
+    }
+
+    function jumpToNextUnanswered() {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+      const curIdx = list.findIndex(function(q) { return q.id === appState.currentId; });
+      for (let offset = 1; offset <= list.length; offset++) {
+        const candidate = list[(curIdx + offset) % list.length];
+        if (!Object.prototype.hasOwnProperty.call(appState.answers, candidate.id)) {
+          appState.currentId = candidate.id;
+          renderAll();
+          saveState();
+          return;
+        }
+      }
+      appState.viewMode = `summary`;
+      renderAll();
+      saveState();
+    }
+
+    function toggleViewMode() {
+      appState.viewMode = appState.viewMode === `quiz` ? `summary` : `quiz`;
+      renderAll();
+      saveState();
+    }
+
+    function setReviewFilter(revKey) {
+      appState.reviewFilter = revKey;
+      renderSummary();
+      saveState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.dataset.origLabel = btn.textContent;
+        btn.textContent = `Clica novamente para confirmar`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.classList.remove(`btn-secondary`);
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = btn.dataset.origLabel || `Reiniciar Quiz`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.classList.add(`btn-secondary`);
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = btn.dataset.origLabel || `Reiniciar Quiz`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.classList.add(`btn-secondary`);
+
+      appState.answers = {};
+      appState.filter = `all`;
+      appState.currentId = 1;
+      appState.viewMode = `quiz`;
+      appState.reviewFilter = `all`;
+      appState.streak = 0;
+      appState.bestStreak = 0;
+
+      renderAll();
+      saveState();
+    }
+
+    function handleKeyboardShortcuts(e) {
+      if (appState.viewMode !== `quiz`) return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : ``;
+      if (tag === `input` || tag === `textarea` || tag === `select`) return;
+
+      if (e.key === `ArrowRight`) {
+        e.preventDefault();
+        navigateQuestion(1);
+        return;
+      }
+      if (e.key === `ArrowLeft`) {
+        e.preventDefault();
+        navigateQuestion(-1);
+        return;
+      }
+
+      const q = getQuestionById(appState.currentId);
+      if (!q || Object.prototype.hasOwnProperty.call(appState.answers, q.id)) return;
+
+      if (q.type === `mc`) {
+        if (e.key >= `1` && e.key <= `4`) {
+          selectOption(q.id, Number(e.key) - 1);
+        }
+      } else if (q.type === `tf`) {
+        const lower = e.key.toLowerCase();
+        if (lower === `v` || e.key === `1`) selectOption(q.id, 0);
+        if (lower === `f` || e.key === `2`) selectOption(q.id, 1);
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (typeof saved.filter === `string`) appState.filter = saved.filter;
+            if (typeof saved.currentId === `number`) appState.currentId = saved.currentId;
+            if (saved.viewMode === `quiz` || saved.viewMode === `summary`) appState.viewMode = saved.viewMode;
+            if (typeof saved.reviewFilter === `string`) appState.reviewFilter = saved.reviewFilter;
+            if (typeof saved.streak === `number`) appState.streak = saved.streak;
+            if (typeof saved.bestStreak === `number`) appState.bestStreak = saved.bestStreak;
+          }
+        } catch (err) {
+          // Proceed with fresh state
+        }
+      }
+
+      document.addEventListener(`keydown`, handleKeyboardShortcuts);
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
